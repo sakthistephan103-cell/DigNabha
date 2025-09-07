@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Digital Nabha</title>
+  <style>
+    :root {
+      --blue:#1976d2; --green:#388e3c; --bg:#f5f7fa; --card:#fff; --text:#000;
+    }
+    body {margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);}
+    header {background:var(--blue);color:#fff;padding:.8rem 1rem;
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+    header h1{margin:0;font-size:1.4rem;} header .sub{font-size:.9rem;opacity:.9;}
+    #langTop,#themeToggle{padding:.3rem;border:none;border-radius:4px;margin-left:.5rem;}
+    #streak{background:gold;color:#000;padding:.3rem .6rem;border-radius:6px;margin-left:.5rem;font-weight:bold;}
+    main{padding:1rem;} h2{color:var(--blue);}
+    .hidden{display:none;}
+    .controls{margin:1rem 0;text-align:center;}
+    select,button,input{padding:.6rem 1rem;margin:.3rem;border:none;border-radius:6px;font-size:1rem;}
+    button.primary{background:var(--green);color:#fff;cursor:pointer;}
+    button.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);cursor:pointer;}
+    .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+    .card{background:var(--card);border-radius:12px;padding:1rem;text-align:center;
+      box-shadow:0 2px 5px rgba(0,0,0,.1);cursor:pointer;transition:.3s;}
+    .card:hover{transform:scale(1.05);}
+    .tabs{display:flex;gap:.5rem;margin:1rem 0;}
+    .tab{flex:1;text-align:center;padding:.5rem;background:#eee;border-radius:6px;cursor:pointer;}
+    .tab.active{background:var(--green);color:#fff;}
+    .video{background:#000;height:200px;border-radius:8px;margin:1rem 0;}
+    .actions{text-align:center;margin:1rem 0;}
+    .quiz-q{margin:1rem 0;}
+    .choice{background:#eee;margin:.3rem 0;padding:.5rem;border-radius:6px;cursor:pointer;}
+    .choice.correct{background:#c8e6c9;} .choice.wrong{background:#ffcdd2;}
+    .doubt-list{margin-top:1rem;} .doubt{background:#fff;border-radius:6px;padding:.5rem;
+      margin:.3rem 0;box-shadow:0 1px 3px rgba(0,0,0,.1);}
+    .doubt button{font-size:.8rem;margin-left:.5rem;}
+    body.dark{--bg:#121212;--card:#1e1e1e;--text:#f1f1f1;}
+    body.dark header{background:#111;}
+    @media(max-width:560px){header h1{font-size:1.1rem;}}
+    #loginView { 
+      background: linear-gradient(135deg, #ffefba, #ffffff), url('https://i.ibb.co/5nBrf6q/punjabi-pattern.png');
+      background-size: cover;border-radius: 12px;padding: 1rem;box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    /* Chatbox */
+    #chatbox{
+      position:fixed;bottom:90px;right:20px;width:300px;height:400px;background:var(--card);
+      border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,0.3);
+      display:flex;flex-direction:column;overflow:hidden;z-index:1000;
+    }
+    #chatHeader{background:var(--blue);color:#fff;padding:.5rem;text-align:center;font-weight:bold;}
+    #chatMessages{flex:1;padding:.5rem;overflow-y:auto;font-size:.9rem;}
+    #chatInputArea{display:flex;}
+    #chatInput{flex:1;padding:.5rem;border:none;border-top:1px solid #ccc;}
+    #sendBtn{padding:.5rem 1rem;border:none;background:var(--green);color:#fff;cursor:pointer;}
+    /* Confetti celebration */
+    .confetti {
+      position: fixed;top: 0;left: 50%;width: 10px;height: 10px;
+      background: red;opacity: 0.7;animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to {transform: translateY(100vh) rotate(720deg);opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div onclick="show('dashboardView')" style="cursor:pointer;">
+      <h1 id="brand">Digital Nabha</h1>
+      <div class="sub" id="sub">Digital learning for rural students</div>
+    </div>
+    <div>
+      <button id="homeBtn" class="ghost hidden" onclick="show('dashboardView')">🏠 Home</button>
+      <span id="streak" class="hidden">🔥 0</span>
+      <select id="langTop" class="hidden"><option value="en">English</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+      <button id="themeToggle" class="hidden">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Page -->
+    <section id="loginView">
+      <h2 id="loginTitle">Login / Signup</h2>
+      <form id="loginForm">
+        <label id="nameLabel">Name: 
+          <input type="text" id="name" required placeholder="Enter your name" lang="pa">
+        </label><br><br>
+        <label id="phoneLabel">Phone: 
+          <input type="tel" id="phone" required pattern="\d{7,15}" placeholder="9876543210">
+        </label><br><br>
+        <label id="classLabel">Select Class:
+          <select id="classSelect" required>
+            <option value="">--Choose Class--</option>
+            <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+            <option>Class 9</option><option>Class 10</option>
+            <option>Class 11</option><option>Class 12</option>
+          </select>
+        </label><br><br>
+        <button type="submit" class="primary" id="btnLogin">Enter</button>
+      </form>
+      <div class="controls">
+        <label for="langLogin" id="langLabel">Language</label>
+        <select id="langLogin">
+          <option value="en">English</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboardView" class="hidden">
+      <h2 id="welcomeMsg">Welcome</h2>
+      <div class="grid">
+        <div class="card" onclick="show('coursesView')"><h3 id="cardMyClasses">📘 My Classes</h3></div>
+        <div class="card" onclick="show('quizView')"><h3 id="cardQuiz">📝 Quizzes & Games</h3></div>
+        <div class="card" onclick="show('progressView')"><h3>📊 My Progress</h3></div>
+        <div class="card" onclick="show('notificationsView')"><h3>🔔 Notifications</h3></div>
+        <div class="card" onclick="show('doubtsView')"><h3 id="cardDoubts">💡 Ask a Doubt</h3></div>
+        <div class="card" onclick="toggleChat()"><h3>💬 Chatbox</h3></div>
+        <div class="card" onclick="show('settingsView')"><h3>⚙ Settings</h3></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chatbox -->
+  <div id="chatbox" class="hidden">
+    <div id="chatHeader">Gurbani Guru</div>
+    <div id="chatMessages"></div>
+    <div id="chatInputArea">
+      <input id="chatInput" placeholder="Type a message...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en:{brand:"Digital Nabha",sub:"Digital learning for rural students",loginTitle:"Login / Signup",
+        nameLabel:"Name:",phoneLabel:"Phone:",classLabel:"Select Class:",btnLogin:"Enter",langLabel:"Language",welcome:"Welcome",
+        myClasses:"📘 My Classes",quizzes:"📝 Quizzes & Games",doubts:"💡 Ask a Doubt",chatName:"Gurbani Guru",chatPlaceholder:"Type a message..."},
+      pa:{brand:"ਡਿਜਿਟਲ ਨਭਾ",sub:"ਪਿੰਡਾਂ ਦੇ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਡਿਜ਼ੀਟਲ ਸਿੱਖਿਆ",loginTitle:"ਲਾਗਿਨ / ਸਾਇਨਅੱਪ",
+        nameLabel:"ਨਾਂ:",phoneLabel:"ਫੋਨ:",classLabel:"ਕਲਾਸ ਚੁਣੋ:",btnLogin:"ਦਾਖਲ ਕਰੋ",langLabel:"ਭਾਸ਼ਾ",welcome:"ਸਵਾਗਤ ਹੈ",
+        myClasses:"📘 ਮੇਰੀਆਂ ਕਲਾਸਾਂ",quizzes:"📝 ਪ੍ਰਸ਼ਨੋਤਰੀ ਅਤੇ ਖੇਡਾਂ",doubts:"💡 ਸਵਾਲ ਪੁੱਛੋ",chatName:"ਗੁਰਬਾਣੀ ਗੁਰੂ",chatPlaceholder:"ਇਥੇ ਲਿਖੋ..."}
+    };
+
+    function show(id){
+      document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+    function applyLang(lang){
+      const t=translations[lang];if(!t)return;
+      brand.innerText=t.brand;sub.innerText=t.sub;loginTitle.innerText=t.loginTitle;
+      nameLabel.firstChild.textContent=t.nameLabel+" ";phoneLabel.firstChild.textContent=t.phoneLabel+" ";
+      classLabel.firstChild.textContent=t.classLabel+" ";btnLogin.innerText=t.btnLogin;
+      langLabel.innerText=t.langLabel;
+      welcomeMsg.innerText=`${t.welcome} ${(localStorage.getItem("userName")||"")} (${localStorage.getItem("userClass")||""})`;
+      cardMyClasses.innerText=t.myClasses;cardQuiz.innerText=t.quizzes;cardDoubts.innerText=t.doubts;
+      document.getElementById("chatHeader").innerText=t.chatName;
+      document.getElementById("chatInput").placeholder=t.chatPlaceholder;
+      localStorage.setItem("nl_lang",lang);
+    }
+
+    // Chatbox
+    const chatbox=document.getElementById("chatbox");
+    const chatMessages=document.getElementById("chatMessages");
+    const chatInput=document.getElementById("chatInput");
+    const sendBtn=document.getElementById("sendBtn");
+    function toggleChat(){chatbox.classList.toggle("hidden");}
+    sendBtn.onclick=sendMessage;
+    chatInput.addEventListener("keypress",e=>{if(e.key==="Enter")sendMessage();});
+    function sendMessage(){
+      const msg=chatInput.value.trim();if(!msg)return;
+      const lang=localStorage.getItem("nl_lang")||"en";
+      const userMsg=document.createElement("div");userMsg.textContent="👤 "+msg;
+      chatMessages.appendChild(userMsg);
+      setTimeout(()=>{
+        const reply=document.createElement("div");
+        reply.textContent=(lang==="pa"?"🙏 ਸਿੱਖਿਆ ਨਾਲ ਅੱਗੇ ਵਧੋ।":"🙏 Keep learning with wisdom.");
+        chatMessages.appendChild(reply);
+        chatMessages.scrollTop=chatMessages.scrollHeight;
+      },800);
+      chatInput.value="";
+      chatMessages.scrollTop=chatMessages.scrollHeight;
+    }
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      const name=document.getElementById("name").value.trim();
+      const phone=document.getElementById("phone").value.trim();
+      const userClass=document.getElementById("classSelect").value;
+      if(name.length<2){alert("Enter a valid name");return;}
+      if(!/^\d{7,15}$/.test(phone)){alert("Enter valid phone");return;}
+      if(!userClass){alert("Select your class");return;}
+      localStorage.setItem("userName",name);
+      localStorage.setItem("userClass",userClass);
+      document.getElementById("langTop").classList.remove("hidden");
+      document.getElementById("themeToggle").classList.remove("hidden");
+      document.getElementById("homeBtn").classList.remove("hidden");
+      document.getElementById("streak").classList.remove("hidden");
+      handleStreak();
+      show("dashboardView");applyLang(document.getElementById("langLogin").value);
+      if(!localStorage.getItem("firstLoginDone")){celebrate();localStorage.setItem("firstLoginDone","yes");}
+    });
+
+    // Language switch
+    document.getElementById("langLogin").addEventListener("change",e=>applyLang(e.target.value));
+    document.getElementById("langTop").addEventListener("change",e=>applyLang(e.target.value));
+    document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("dark");});
+
+    // Daily streak
+    function handleStreak(){
+      const streakEl=document.getElementById("streak");
+      let lastLogin=localStorage.getItem("lastLoginDate");
+      let streak=parseInt(localStorage.getItem("streak")||"0");
+      const today=new Date().toDateString();
+      if(lastLogin!==today){
+        if(lastLogin && (new Date(today)-new Date(lastLogin)===86400000)){streak+=1;}
+        else{streak=1;}
+        localStorage.setItem("streak",streak);
+        localStorage.setItem("lastLoginDate",today);
+      }
+      streakEl.textContent="🔥 "+streak;
+    }
+
+    // Celebration confetti
+    function celebrate(){
+      for(let i=0;i<50;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},70%,60%)`;
+        c.style.animationDuration=(2+Math.random()*2)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+      }
+    }
+
+    function init(){
+      const savedLang=localStorage.getItem("nl_lang")||"en";
+      document.getElementById("langLogin").value=savedLang;
+      document.getElementById("langTop").value=savedLang;
+      applyLang(savedLang);
+      const savedUser=localStorage.getItem("userName");
+      const savedClass=localStorage.getItem("userClass");
+      if(savedUser && savedClass){
+        show("dashboardView");
+        document.getElementById("langTop").classList.remove("hidden");
+        document.getElementById("themeToggle").classList.remove("hidden");
+        document.getElementById("homeBtn").classList.remove("hidden");
+        document.getElementById("streak").classList.remove("hidden");
+        handleStreak();
+        applyLang(savedLang);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
